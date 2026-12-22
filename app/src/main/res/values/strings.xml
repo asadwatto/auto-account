@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Asad Meta Auto V3</string>
+    <string name="acc_service_label">Asad Meta V3 Auto Clear-Cache &amp; Creator</string>
+    <string name="acc_service_desc">Automatically clears Meta AI app cache/data and runs One-by-One Meta AI account creation, OTP verification, selfie selection, and DownloaderBaba email swap.</string>
+</resources>

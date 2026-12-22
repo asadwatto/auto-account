@@ -1,0 +1,29 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace "com.asad.metaautov3"
+    compileSdkVersion 34
+
+    defaultConfig {
+        applicationId "com.asad.metaautov3"
+        minSdkVersion 26
+        targetSdkVersion 33
+        versionCode 30
+        versionName "3.0-Android-NoReload"
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

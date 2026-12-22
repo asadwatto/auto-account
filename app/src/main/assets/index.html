@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ASAD META AUTO CREATOR V3 — ANDROID EDITION</title>
+<style>
+  :root {
+    --bg: #000000; --panel: #070b12; --card: #0b121d; --border: #1d2b3f;
+    --neon: #00ff99; --cyan: #00d4ff; --amber: #ffbe0b; --red: #ef4444;
+    --text: #f1f5f9; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding: 12px; }
+  .card { background: var(--panel); border: 1.5px solid var(--border); border-radius: 14px; padding: 13px; margin-bottom: 11px; }
+  .hero { border-color: var(--neon); background: linear-gradient(180deg, #04150d, #060a10); }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill { padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 800; }
+  .ok { background: #053b25; color: var(--neon); border: 1px solid var(--neon); }
+  .warn { background: #3b1c06; color: var(--amber); border: 1px solid var(--amber); }
+
+  input, select { background: #03050a; color: #fff; border: 1px solid #28374d; padding: 9px 10px; border-radius: 9px; font-size: 13px; width: 100%; }
+  button { cursor: pointer; border-radius: 10px; padding: 10px 13px; font-size: 13px; font-weight: 800; border: 1px solid #2b3c54; background: #101928; color: #fff; }
+  .btn-go { background: linear-gradient(135deg, #045d38, #059669); border-color: var(--neon); color: #fff; width: 100%; font-size: 14.5px; padding: 12px; }
+  .btn-stop { background: #4c0519; border-color: var(--red); color: #fecdd3; }
+  .mono { font-family: monospace; word-break: break-all; }
+  .logs { background: #020306; border: 1px solid #172234; border-radius: 9px; padding: 8px; height: 125px; overflow-y: auto; font-family: monospace; font-size: 11px; color: var(--neon); white-space: pre-line; }
+</style>
+</head>
+<body>
+
+<div class="card hero">
+  <div class="row">
+    <div>
+      <div style="font-size:16px;font-weight:900;color:var(--neon);">⚡ ASAD META AUTO V3 (ANDROID)</div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Auto Clear Cache ➔ One-by-One Signup ➔ Baba Swap</div>
+    </div>
+    <div style="text-align:right;">
+      <div class="mono" style="font-size:13px;color:var(--cyan);">Created: <b id="st_done" style="color:var(--neon);">0</b></div>
+      <div class="mono" style="font-size:11px;color:#fca5a5;">Card Skipped: <b id="st_card">0</b></div>
+    </div>
+  </div>
+
+  <div class="row" style="margin-top:10px;">
+    <button id="btn_acc" class="pill warn" onclick="AsadAndroid.openAccessibilitySettings()">1. Enable Accessibility ⚠️</button>
+    <button id="btn_ov" class="pill warn" onclick="AsadAndroid.openOverlayPermission()">2. Floating Overlay ⚠️</button>
+  </div>
+</div>
+
+<div class="card">
+  <div style="font-size:12px;color:var(--cyan);font-weight:800;margin-bottom:7px;">⚙️ Meta AI Target App &amp; One-by-One Rules</div>
+  <div style="display:grid;grid-template-columns:1fr 90px;gap:8px;margin-bottom:8px;">
+    <input id="inp_pkg" value="com.facebook.stella" placeholder="Meta AI Package Name">
+    <input id="inp_goal" type="number" value="5" min="1" max="500" placeholder="Count">
+  </div>
+  <div style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;margin-bottom:10px;">
+    <label><input type="checkbox" id="chk_clear" checked> 🧹 Clear Cache + App Storage Before Every Account</label>
+    <label><input type="checkbox" id="chk_baba" checked> 📨 Swap to DownloaderBaba Mail &amp; Delete 1st Ruby Mail</label>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 110px;gap:8px;">
+    <button class="btn-go" onclick="startNow()">🚀 START ONE-BY-ONE AUTO</button>
+    <button class="btn-stop" onclick="AsadAndroid.stopBot()">🛑 STOP</button>
+  </div>
+</div>
+
+<div class="card">
+  <div style="font-size:12px;color:var(--amber);font-weight:800;margin-bottom:5px;">📡 Live One-by-One Round #<span id="r_no">0</span></div>
+  <div class="mono" style="font-size:12px;line-height:1.55;background:var(--card);padding:9px;border-radius:9px;border:1px solid var(--border);">
+    👤 Name/DOB: <b id="c_name">-</b> (<span id="c_dob">-</span>)<br>
+    📧 1st Ruby: <span id="c_m1" style="color:#c084fc;">-</span><br>
+    📨 2nd Baba: <span id="c_m2" style="color:var(--cyan);">-</span><br>
+    🔐 Cap Pass: <b id="c_pw" style="color:var(--neon);">-</b>
+  </div>
+  <div id="c_step" style="margin-top:7px;font-size:12.5px;color:var(--neon);font-weight:700;">Ready.</div>
+  <div style="display:flex;gap:6px;margin-top:8px;">
+    <input id="m_otp" placeholder="Optional manual 6-digit OTP">
+    <button onclick="sendOtp()" style="white-space:nowrap;">Paste OTP</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="row" style="margin-bottom:6px;">
+    <b style="font-size:12.5px;color:var(--cyan);">📜 Live Automation Logs</b>
+    <span style="font-size:11px;color:var(--muted);">Put selfies in /Download/men_selfies_pool</span>
+  </div>
+  <div class="logs" id="logs_box">Initializing...</div>
+</div>
+
+<div class="card">
+  <div class="row" style="margin-bottom:8px;">
+    <b style="font-size:13px;color:var(--neon);">🔐 Saved Meta AI Accounts Vault</b>
+    <button onclick="exportCsv()" style="padding:5px 10px;font-size:11.5px;">📥 Save CSV to Downloads</button>
+  </div>
+  <div id="vault_box" style="display:flex;flex-direction:column;gap:7px;font-size:12px;"></div>
+</div>
+
+<script>
+let pkgInitialized = false;
+
+function startNow() {
+  const pkg = document.getElementById("inp_pkg").value.trim();
+  const goal = parseInt(document.getElementById("inp_goal").value || "5", 10);
+  const fullClear = document.getElementById("chk_clear").checked;
+  const swapBaba = document.getElementById("chk_baba").checked;
+  AsadAndroid.startOneByOne(pkg, goal, fullClear, swapBaba);
+}
+
+function sendOtp() {
+  const v = document.getElementById("m_otp").value.trim();
+  if (v) { AsadAndroid.submitManualOtp(v); document.getElementById("m_otp").value = ""; }
+}
+
+function exportCsv() {
+  const path = AsadAndroid.exportVaultToDownloads();
+  alert("Saved Vault CSV:\n" + path);
+}
+
+function syncState() {
+  if (typeof AsadAndroid === "undefined") return;
+  try {
+    const d = JSON.parse(AsadAndroid.getLiveState());
+    if (!pkgInitialized && d.meta_pkg) {
+      document.getElementById("inp_pkg").value = d.meta_pkg;
+      pkgInitialized = true;
+    }
+    const bAcc = document.getElementById("btn_acc");
+    bAcc.textContent = d.acc_enabled ? "1. Accessibility Active ✅" : "1. Enable Accessibility ⚠️";
+    bAcc.className = "pill " + (d.acc_enabled ? "ok" : "warn");
+
+    const bOv = document.getElementById("btn_ov");
+    bOv.textContent = d.overlay_enabled ? "2. Floating Overlay ON ✅" : "2. Enable Floating Overlay ⚠️";
+    bOv.className = "pill " + (d.overlay_enabled ? "ok" : "warn");
+
+    document.getElementById("st_done").textContent = `${d.created || 0} / ${d.goal || 5}`;
+    document.getElementById("st_card").textContent = d.card_skipped || 0;
+    document.getElementById("r_no").textContent = d.round || 0;
+    document.getElementById("c_name").textContent = d.name || "-";
+    document.getElementById("c_dob").textContent = d.dob || "-";
+    document.getElementById("c_m1").textContent = d.mail1 || "-";
+    document.getElementById("c_m2").textContent = d.mail2 || "-";
+    document.getElementById("c_pw").textContent = d.pass || "-";
+    document.getElementById("c_step").textContent = "▶ " + (d.step || "");
+
+    if (d.logs) {
+      const lb = document.getElementById("logs_box");
+      const txt = d.logs.join("\n");
+      if (lb.dataset.last !== txt) { lb.textContent = txt; lb.dataset.last = txt; lb.scrollTop = lb.scrollHeight; }
+    }
+    if (d.vault) {
+      document.getElementById("vault_box").innerHTML = d.vault.slice().reverse().map(x => `
+        <div class="mono" style="background:var(--card);border:1px solid var(--border);padding:8px;border-radius:8px;" onclick="AsadAndroid.copyToClipboard('${x.final_email} | ${x.password}')">
+          <b style="color:var(--neon);">${x.final_email}</b> | Pass: <b style="color:var(--cyan);">${x.password}</b><br>
+          <span style="font-size:10.5px;color:var(--muted);">${x.full_name} (${x.dob}) • Tap to Copy</span>
+        </div>
+      `).join("") || "<span style='color:var(--muted);'>ابھی تک کوئی اکاؤنٹ سیو نہیں ہوا۔</span>";
+    }
+  } catch (e) {}
+}
+
+setInterval(syncState, 900);
+syncState();
+</script>
+</body>
+</html>
